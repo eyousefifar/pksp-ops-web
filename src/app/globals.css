@@ -1,0 +1,68 @@
+@import "@fontsource/vazirmatn/400.css";
+@import "@fontsource/vazirmatn/500.css";
+@import "@fontsource/vazirmatn/600.css";
+@import "@fontsource/vazirmatn/700.css";
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@theme {
+  --font-sans: var(--pksp-font-family);
+
+  --color-page: var(--pksp-surface-page);
+  --color-surface: var(--pksp-surface);
+  --color-surface-subtle: var(--pksp-surface-subtle);
+  --color-border: var(--pksp-border);
+  --color-border-strong: var(--pksp-border-strong);
+  --color-text: var(--pksp-text);
+  --color-text-muted: var(--pksp-text-muted);
+  --color-text-soft: var(--pksp-text-soft);
+  --color-accent: var(--pksp-emerald-600);
+  --color-accent-strong: var(--pksp-emerald-700);
+  --color-info: var(--pksp-blue-600);
+  --color-warning: var(--pksp-amber-600);
+  --color-danger: var(--pksp-red-600);
+
+  --radius-sm: var(--pksp-radius-sm);
+  --radius-md: var(--pksp-radius-md);
+  --radius-lg: var(--pksp-radius-lg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  direction: rtl;
+  font-family: var(--pksp-font-family);
+  background: var(--pksp-surface-page);
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--pksp-text);
+  background: var(--pksp-surface-page);
+  font-family: var(--pksp-font-family);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--pksp-focus);
+  outline-offset: 2px;
+}
+
+::selection {
+  color: var(--pksp-white);
+  background: var(--pksp-emerald-600);
+}
+

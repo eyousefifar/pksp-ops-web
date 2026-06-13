@@ -1,0 +1,78 @@
+:root {
+  --pksp-font-family: "Vazirmatn", Tahoma, Arial, sans-serif;
+
+  --pksp-space-0: 0;
+  --pksp-space-1: 0.25rem;
+  --pksp-space-2: 0.5rem;
+  --pksp-space-3: 0.75rem;
+  --pksp-space-4: 1rem;
+  --pksp-space-5: 1.25rem;
+  --pksp-space-6: 1.5rem;
+  --pksp-space-8: 2rem;
+  --pksp-space-10: 2.5rem;
+  --pksp-space-12: 3rem;
+
+  --pksp-size-control-sm: 2rem;
+  --pksp-size-icon-button: 2.25rem;
+  --pksp-size-control: 2.5rem;
+  --pksp-size-row-compact: 2.75rem;
+  --pksp-size-row: 3.25rem;
+  --pksp-size-topbar: 3.5rem;
+  --pksp-size-sidebar: 17.5rem;
+
+  --pksp-radius-sm: 0.25rem;
+  --pksp-radius-md: 0.375rem;
+  --pksp-radius-lg: 0.5rem;
+  --pksp-radius-xl: 0.5rem;
+
+  --pksp-white: #ffffff;
+  --pksp-gray-25: #fcfcfd;
+  --pksp-gray-50: #f9fafb;
+  --pksp-gray-100: #f2f4f7;
+  --pksp-gray-200: #eaecf0;
+  --pksp-gray-300: #d0d5dd;
+  --pksp-gray-400: #98a2b3;
+  --pksp-gray-500: #667085;
+  --pksp-gray-600: #475467;
+  --pksp-gray-700: #344054;
+  --pksp-gray-800: #1d2939;
+  --pksp-gray-900: #101828;
+
+  --pksp-emerald-50: #ecfdf3;
+  --pksp-emerald-100: #d1fadf;
+  --pksp-emerald-500: #12b76a;
+  --pksp-emerald-600: #039855;
+  --pksp-emerald-700: #027a48;
+
+  --pksp-blue-50: #eff8ff;
+  --pksp-blue-100: #d1e9ff;
+  --pksp-blue-600: #1570ef;
+  --pksp-blue-700: #175cd3;
+
+  --pksp-amber-50: #fffaeb;
+  --pksp-amber-100: #fedf89;
+  --pksp-amber-600: #dc6803;
+  --pksp-amber-700: #b54708;
+
+  --pksp-red-50: #fef3f2;
+  --pksp-red-100: #fecdca;
+  --pksp-red-600: #d92d20;
+  --pksp-red-700: #b42318;
+
+  --pksp-surface-page: var(--pksp-gray-50);
+  --pksp-surface: var(--pksp-white);
+  --pksp-surface-subtle: var(--pksp-gray-25);
+  --pksp-surface-hover: var(--pksp-gray-50);
+  --pksp-surface-active: var(--pksp-gray-100);
+  --pksp-border: var(--pksp-gray-200);
+  --pksp-border-strong: var(--pksp-gray-300);
+  --pksp-text: var(--pksp-gray-900);
+  --pksp-text-muted: var(--pksp-gray-600);
+  --pksp-text-soft: var(--pksp-gray-500);
+  --pksp-focus: #2e90fa;
+
+  --pksp-elevation-0: none;
+  --pksp-elevation-1: 0 1px 2px 0 rgb(16 24 40 / 0.05);
+  --pksp-elevation-2: 0 1px 3px 0 rgb(16 24 40 / 0.08), 0 1px 2px -1px rgb(16 24 40 / 0.08);
+  --pksp-elevation-3: 0 4px 6px -1px rgb(16 24 40 / 0.08), 0 2px 4px -2px rgb(16 24 40 / 0.08);
+}

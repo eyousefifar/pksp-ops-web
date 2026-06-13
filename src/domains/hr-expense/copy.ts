@@ -1,0 +1,52 @@
+export const expenseCopy = {
+  title: "تنخواه و هزینه‌ها",
+  subtitle: "مدیریت درخواست‌های هزینه کارمندان",
+  create: "ثبت درخواست هزینه",
+  edit: "ویرایش درخواست هزینه",
+  empty: {
+    title: "درخواستی یافت نشد",
+    description:
+      "هنوز درخواست هزینه‌ای ثبت نشده است. با کلیک روی دکمه زیر اولین درخواست را ایجاد کنید.",
+    actionLabel: "ثبت درخواست جدید",
+  },
+  list: {
+    myExpenses: "هزینه‌های من",
+    pendingApproval: "در انتظار تأیید",
+    allExpenses: "همه هزینه‌ها",
+    approved: "تأیید شده",
+    rejected: "رد شده",
+  },
+  statuses: {
+    Draft: "پیش‌نویس",
+    Submitted: "ارسال شده",
+    Approved: "تأیید شده",
+    Rejected: "رد شده",
+    Cancelled: "لغو شده",
+  } as Record<string, string>,
+  types: {
+    Travel: "سفر",
+    Meals: "پذیرایی",
+    Accommodation: "اقامت",
+    "Office Supplies": "لوازم اداری",
+    Other: "سایر",
+  } as Record<string, string>,
+  fields: {
+    employee: "کارمند",
+    employee_name: "نام کارمند",
+    expense_type: "نوع هزینه",
+    amount: "مبلغ",
+    currency: "ارز",
+    expense_date: "تاریخ هزینه",
+    description: "توضیحات",
+    project: "پروژه",
+    approver: "تأییدکننده",
+    status: "وضعیت",
+  },
+  actions: {
+    submit: "ارسال برای تأیید",
+    approve: "تأیید",
+    reject: "رد",
+    cancel: "لغو",
+    back: "بازگشت",
+  },
+};

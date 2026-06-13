@@ -1,0 +1,36 @@
+# Dependencies
+node_modules
+
+# Next.js build output (we build inside Docker)
+.next
+
+# Testing
+playwright-report
+test-results
+coverage
+
+# Environment files (secrets never go into images)
+.env*
+!.env.example
+
+# Git
+.git
+.gitignore
+
+# IDE
+.vscode
+.idea
+
+# OS
+.DS_Store
+
+# CI / docs that are not needed at build time
+README.md
+docs
+
+# Playwright tests are not needed for staging runtime
+# (they run against the deployed container, not inside it)
+tests
+playwright.config.ts
+vitest.config.mts
+vitest.setup.ts
