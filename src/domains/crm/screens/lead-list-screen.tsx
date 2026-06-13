@@ -15,7 +15,7 @@ import { Plus } from "lucide-react";
 
 interface LeadListScreenProps {
   status?: string;
-  source?: string;
+  utmSource?: string;
   search?: string;
   page?: number;
   sort?: string;
@@ -34,7 +34,7 @@ const sortOptions = [
   { value: "company_name_asc", label: "شرکت" },
 ];
 
-export async function LeadListScreen({ status, source, search, page = 1, sort }: LeadListScreenProps) {
+export async function LeadListScreen({ status, utmSource, search, page = 1, sort }: LeadListScreenProps) {
   let leads: Lead[] = [];
   let loadError: unknown = null;
   const currentSort = normalizeListSort(sort, sortOptions, "modified_desc");
@@ -42,7 +42,7 @@ export async function LeadListScreen({ status, source, search, page = 1, sort }:
   try {
     const raw = await getLeadsList({
       status,
-      source,
+      utmSource,
       search,
       limit: DEFAULT_LIST_PAGE_SIZE,
       offset: getPageOffset(page),
@@ -100,9 +100,9 @@ export async function LeadListScreen({ status, source, search, page = 1, sort }:
           },
           {
             type: "text",
-            name: "source",
-            label: crmCopy.lead.fields.source,
-            defaultValue: source,
+            name: "utm_source",
+            label: crmCopy.lead.fields.utm_source,
+            defaultValue: utmSource,
           },
         ]}
       />
@@ -111,7 +111,7 @@ export async function LeadListScreen({ status, source, search, page = 1, sort }:
         ariaLabel="مرتب‌سازی سرنخ‌ها"
         value={currentSort}
         options={sortOptions}
-        query={{ search, status, source }}
+        query={{ search, status, utm_source: utmSource }}
       />
       {leads.length === 0 ? (
         <CrmEmptyState
@@ -131,7 +131,7 @@ export async function LeadListScreen({ status, source, search, page = 1, sort }:
         page={page}
         pageSize={DEFAULT_LIST_PAGE_SIZE}
         itemCount={leads.length}
-        query={{ search, status, source, sort: currentSort }}
+        query={{ search, status, utm_source: utmSource, sort: currentSort }}
       />
     </div>
   );

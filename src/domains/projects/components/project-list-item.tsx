@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Project } from "../model";
 import { ProjectStatusBadge } from "./project-status-badge";
 import { formatJalaliDate } from "@/lib/jalali/format";
+import { projectsCopy } from "../copy";
 
 interface ProjectListItemProps {
   project: Project;
@@ -38,7 +39,9 @@ export function ProjectListItem({ project }: ProjectListItemProps) {
       <div className="mt-2 flex items-center gap-3 text-xs text-text-soft">
         {project.project_type && <span>{project.project_type}</span>}
         {project.company && <span>· {project.company}</span>}
-        {project.priority && <span>· اولویت: {project.priority}</span>}
+        {project.priority && (
+          <span>· اولویت: {projectsCopy.project.priorities[project.priority] ?? project.priority}</span>
+        )}
       </div>
     </Link>
   );

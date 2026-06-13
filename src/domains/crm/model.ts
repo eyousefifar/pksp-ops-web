@@ -22,6 +22,8 @@ const nb = z
 // ─────────────────────────────────────────────────────────────
 
 export const leadStatusSchema = z.enum([
+  // QA-038: keep the local CRM enums in lockstep with live ERPNext DocField options.
+  "Lead",
   "Open",
   "Replied",
   "Opportunity",
@@ -50,7 +52,7 @@ export const leadSchema = z.object({
   company_name: ns,
   job_title: ns,
   gender: ns,
-  source: ns,
+  utm_source: ns,
   status: leadStatusSchema,
   territory: ns,
   industry: ns,
@@ -83,7 +85,7 @@ export const leadFormSchema = z.object({
   email_id: z.string().email("ایمیل معتبر نیست").optional().or(z.literal("")),
   phone: z.string().optional(),
   mobile_no: z.string().optional(),
-  source: z.string().optional(),
+  utm_source: z.string().optional(),
   status: leadStatusSchema,
   territory: z.string().optional(),
   industry: z.string().optional(),
@@ -125,7 +127,7 @@ export const opportunitySchema = z.object({
   customer_name: ns,
   status: opportunityStatusSchema,
   opportunity_type: ns,
-  source: ns,
+  utm_source: ns,
   sales_stage: ns,
   expected_closing: ns,
   probability: nn(0).refine((v) => v === undefined || v <= 100, { message: "احتمال باید حداکثر ۱۰۰ باشد" }),
@@ -156,7 +158,7 @@ export const opportunityFormSchema = z.object({
   probability: z.number().min(0).max(100).optional(),
   opportunity_amount: z.number().min(0).optional(),
   currency: z.string().optional(),
-  source: z.string().optional(),
+  utm_source: z.string().optional(),
   company: z.string().optional(),
 });
 
@@ -168,7 +170,7 @@ export type OpportunityCreateInput = z.infer<typeof opportunityCreateInputSchema
 // Customer
 // ─────────────────────────────────────────────────────────────
 
-export const customerTypeSchema = z.enum(["Company", "Individual"]);
+export const customerTypeSchema = z.enum(["Company", "Individual", "Partnership"]);
 
 export type CustomerType = z.infer<typeof customerTypeSchema>;
 
@@ -191,7 +193,6 @@ export const customerSchema = z.object({
   customer_primary_contact: ns,
   customer_primary_address: ns,
   loyalty_program: ns,
-  marketing: nb,
   disabled: nb,
   owner: z.string().optional(),
   creation: z.string().optional(),
@@ -213,7 +214,6 @@ export const customerFormSchema = z.object({
   tax_id: z.string().optional(),
   mobile_no: z.string().optional(),
   email_id: z.string().email("ایمیل معتبر نیست").optional().or(z.literal("")),
-  marketing: z.boolean().optional(),
 });
 
 export type CustomerFormData = z.infer<typeof customerFormSchema>;
@@ -303,25 +303,27 @@ export type ContactCreateInput = z.infer<typeof contactCreateInputSchema>;
 // Communication (Activity)
 // ─────────────────────────────────────────────────────────────
 
-export const communicationMediumSchema = z.enum([
+export const communicationMediumValues = [
   "Email",
-  "Phone",
   "Chat",
-  "Meeting",
+  "Phone",
   "SMS",
   "Event",
+  "Meeting",
   "Visit",
   "Other",
-]);
+] as const;
+
+export const communicationMediumSchema = z.enum(communicationMediumValues);
 
 export type CommunicationMedium = z.infer<typeof communicationMediumSchema>;
 
-export const communicationTypeSchema = z.enum([
+export const communicationTypeValues = [
   "Communication",
-  "Comment",
-  "Feedback",
   "Automated Message",
-]);
+] as const;
+
+export const communicationTypeSchema = z.enum(communicationTypeValues);
 
 export type CommunicationType = z.infer<typeof communicationTypeSchema>;
 

@@ -6,7 +6,7 @@ import type { FrappeFilter } from "@/lib/frappe/types";
 
 export interface GetLeadsListOptions {
   status?: string;
-  source?: string;
+  utmSource?: string;
   territory?: string;
   search?: string;
   limit?: number;
@@ -28,7 +28,8 @@ export async function getLeadsList(options: GetLeadsListOptions = {}) {
 
   const filters: FrappeFilter[] = [];
   if (options.status) filters.push(["status", "=", options.status]);
-  if (options.source) filters.push(["source", "=", options.source]);
+  // QA-040: ERPNext v16 stores Lead source values in utm_source, not source.
+  if (options.utmSource) filters.push(["utm_source", "=", options.utmSource]);
   if (options.territory) filters.push(["territory", "=", options.territory]);
   if (options.search) filters.push(["lead_name", "like", `%${options.search}%`]);
 
@@ -41,6 +42,7 @@ export async function getLeadsList(options: GetLeadsListOptions = {}) {
       "email_id",
       "phone",
       "mobile_no",
+      "utm_source",
       "territory",
       "industry",
       "modified",

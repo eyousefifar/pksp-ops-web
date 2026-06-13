@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { leadFormSchema, type LeadFormData, type LeadStatus } from "../model";
+import { leadFormSchema, leadStatusSchema, type LeadFormData, type LeadStatus } from "../model";
 import { createLeadAction } from "../usecases/create-lead-action";
 import { updateLeadAction } from "../usecases/update-lead-action";
 import { Input } from "@/components/ui/input";
@@ -18,19 +18,11 @@ interface LeadFormProps {
   initialData?: Partial<LeadFormData> & { name?: string };
   linkOptions?: {
     territories?: LinkFieldOption[];
+    utmSources?: LinkFieldOption[];
   };
 }
 
-const statusOptions: LeadStatus[] = [
-  "Open",
-  "Replied",
-  "Opportunity",
-  "Quotation",
-  "Lost Quotation",
-  "Interested",
-  "Converted",
-  "Do Not Contact",
-];
+const statusOptions: LeadStatus[] = [...leadStatusSchema.options];
 
 export function LeadForm({ initialData, linkOptions = {} }: LeadFormProps) {
   const router = useRouter();
@@ -45,7 +37,7 @@ export function LeadForm({ initialData, linkOptions = {} }: LeadFormProps) {
       email_id: initialData?.email_id ?? "",
       phone: initialData?.phone ?? "",
       mobile_no: initialData?.mobile_no ?? "",
-      source: initialData?.source ?? "",
+      utm_source: initialData?.utm_source ?? "",
       status: initialData?.status ?? "Open",
       territory: initialData?.territory ?? "",
       industry: initialData?.industry ?? "",
@@ -104,10 +96,11 @@ export function LeadForm({ initialData, linkOptions = {} }: LeadFormProps) {
           {...form.register("mobile_no")}
           error={form.formState.errors.mobile_no?.message}
         />
-        <Input
-          label={crmCopy.lead.fields.source}
-          {...form.register("source")}
-          error={form.formState.errors.source?.message}
+        <LinkFieldInput
+          label={crmCopy.lead.fields.utm_source}
+          options={linkOptions.utmSources}
+          {...form.register("utm_source")}
+          error={form.formState.errors.utm_source?.message}
         />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">

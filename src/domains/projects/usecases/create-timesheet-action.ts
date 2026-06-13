@@ -17,8 +17,9 @@ export async function createTimesheetAction(
     const raw = await createTimesheet(validated);
     const data = (raw as { data: { name: string } }).data;
     revalidatePath("/projects/timesheets");
-    if (input.parent_project) {
-      revalidatePath(`/projects/${encodeURIComponent(input.parent_project)}`);
+    const relatedProject = validated.parent_project || validated.time_logs.find((log) => log.project)?.project;
+    if (relatedProject) {
+      revalidatePath(`/projects/${encodeURIComponent(relatedProject)}`);
     }
     return { success: true, data };
   } catch (error) {

@@ -20,6 +20,7 @@ interface OpportunityFormProps {
     opportunityTypes?: LinkFieldOption[];
     salesStages?: LinkFieldOption[];
     currencies?: LinkFieldOption[];
+    utmSources?: LinkFieldOption[];
   };
 }
 
@@ -39,7 +40,7 @@ export function OpportunityForm({ partyName, opportunityFrom = "Lead", linkOptio
       probability: 20,
       opportunity_amount: 0,
       currency: "IRR",
-      source: "",
+      utm_source: "",
       company: "",
     },
   });
@@ -110,9 +111,10 @@ export function OpportunityForm({ partyName, opportunityFrom = "Lead", linkOptio
           {...form.register("currency")}
         />
       </div>
-      <Input
-        label={crmCopy.opportunity.fields.source}
-        {...form.register("source")}
+      <LinkFieldInput
+        label={crmCopy.opportunity.fields.utm_source}
+        options={linkOptions.utmSources}
+        {...form.register("utm_source")}
       />
       {serverError && <p className="text-sm text-danger">{serverError}</p>}
       <div className="flex gap-2">

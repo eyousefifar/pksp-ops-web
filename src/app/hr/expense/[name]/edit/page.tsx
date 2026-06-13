@@ -3,6 +3,7 @@ import { getExpenseDetail } from "@/domains/hr-expense/adapters/frappe/get-expen
 import { expenseClaimSchema } from "@/domains/hr-expense/model";
 import { notFound } from "next/navigation";
 import { expenseCopy } from "@/domains/hr-expense/copy";
+import { getLinkFieldOptionsMap } from "@/lib/frappe/link-options";
 
 export const dynamic = "force-dynamic";
 
@@ -22,6 +23,10 @@ export default async function ExpenseEditPage({ params }: PageProps) {
   }
 
   if (!expense) notFound();
+  const linkOptions = await getLinkFieldOptionsMap({
+    currencies: { doctype: "Currency" },
+    projects: { doctype: "Project", labelField: "project_name", limit: 50, orderBy: "modified desc" },
+  });
 
   return (
     <div className="mx-auto max-w-2xl">
@@ -37,6 +42,7 @@ export default async function ExpenseEditPage({ params }: PageProps) {
           description: expense.description || "",
           project: expense.project || "",
         }}
+        linkOptions={linkOptions}
       />
     </div>
   );

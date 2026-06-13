@@ -83,11 +83,18 @@ describe("HR attendance and expense forms", () => {
   });
 
   it("associates Expense labels with their controls", () => {
-    render(<ExpenseForm employeeSuggestion={employeeSuggestion} />);
+    render(
+      <ExpenseForm
+        employeeSuggestion={employeeSuggestion}
+        linkOptions={{ currencies: [{ value: "IRR" }], projects: [{ value: "PROJ-0001" }] }}
+      />,
+    );
 
     expect(screen.getByLabelText(expenseCopy.fields.expense_type)).toBeInTheDocument();
     expect(screen.getByLabelText(expenseCopy.fields.amount)).toBeInTheDocument();
     expect(screen.getByLabelText(expenseCopy.fields.currency)).toBeInTheDocument();
+    expect(screen.getByLabelText(expenseCopy.fields.currency)).toHaveAttribute("list", "currency-options");
+    expect(screen.getByLabelText(expenseCopy.fields.project)).toHaveAttribute("list", "project-options");
     expect(screen.getByLabelText(expenseCopy.fields.description)).toBeInTheDocument();
   });
 });

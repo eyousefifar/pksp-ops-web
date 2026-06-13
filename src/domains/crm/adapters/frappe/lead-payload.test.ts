@@ -22,11 +22,13 @@ describe("buildLeadPayload", () => {
       buildLeadPayload({
         lead_name: "QA Lead",
         status: "Open",
+        utm_source: "Website",
         notes: "   ",
       }),
     ).toEqual({
       lead_name: "QA Lead",
       status: "Open",
+      utm_source: "Website",
     });
   });
 
@@ -42,4 +44,3 @@ describe("buildLeadPayload", () => {
     expect(lead.notes?.[0]?.note).toBe("Follow up after call");
   });
 });
-

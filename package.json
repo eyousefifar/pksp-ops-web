@@ -10,6 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest --run",
     "test:watch": "vitest",
+    "local-stack:check": "bash ./scripts/check-local-stack.sh",
+    "local-projects:seed": "bash ./scripts/seed-pksp-projects-local.sh",
     "e2e": "playwright test",
     "e2e:fixture": "FRAPPE_BASE_URL= AUTH_SESSION_SECRET= playwright test tests/e2e/documents-fixture-smoke.spec.ts",
     "e2e:live-documents": "playwright test tests/e2e/documents-live-upload.spec.ts --project=chromium",

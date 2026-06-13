@@ -1,8 +1,9 @@
 import { ProjectForm } from "@/domains/projects/components/project-form";
 import { getProjectDetail } from "@/domains/projects/adapters/frappe/get-project-detail";
-import { projectSchema } from "@/domains/projects/model";
+import { normalizeProjectPriority, projectSchema } from "@/domains/projects/model";
 import { notFound } from "next/navigation";
 import { projectsCopy } from "@/domains/projects/copy";
+import { getLinkFieldOptionsMap } from "@/lib/frappe/link-options";
 
 export const dynamic = "force-dynamic";
 
@@ -22,6 +23,12 @@ export default async function ProjectEditPage({ params }: PageProps) {
   }
 
   if (!project) notFound();
+  const linkOptions = await getLinkFieldOptionsMap({
+    projectTypes: { doctype: "Project Type" },
+    companies: { doctype: "Company" },
+    departments: { doctype: "Department" },
+    customers: { doctype: "Customer", labelField: "customer_name", limit: 50 },
+  });
 
   return (
     <div className="mx-auto max-w-2xl">
@@ -38,9 +45,10 @@ export default async function ProjectEditPage({ params }: PageProps) {
           company: project.company,
           department: project.department || "",
           customer: project.customer || "",
-          priority: project.priority || "",
+          priority: normalizeProjectPriority(project.priority),
           notes: project.notes || "",
         }}
+        linkOptions={linkOptions}
       />
     </div>
   );

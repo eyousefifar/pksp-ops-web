@@ -43,9 +43,8 @@ async function getLinkFieldOptions({
         return [];
       }
 
-      const label = labelField && typeof row[labelField] === "string" && row[labelField]
-        ? `${row.name} - ${row[labelField]}`
-        : row.name;
+      const linkedLabel = labelField && typeof row[labelField] === "string" ? row[labelField] : "";
+      const label = linkedLabel && linkedLabel !== row.name ? `${row.name} - ${linkedLabel}` : row.name;
 
       return [{ value: row.name, label }];
     });

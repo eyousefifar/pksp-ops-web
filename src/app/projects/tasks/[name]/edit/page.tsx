@@ -3,6 +3,7 @@ import { getProjectTaskDetail } from "@/domains/projects/adapters/frappe/get-pro
 import { projectTaskSchema } from "@/domains/projects/model";
 import { notFound } from "next/navigation";
 import { projectsCopy } from "@/domains/projects/copy";
+import { getLinkFieldOptionsMap } from "@/lib/frappe/link-options";
 
 export const dynamic = "force-dynamic";
 
@@ -22,6 +23,14 @@ export default async function ProjectTaskEditPage({ params }: PageProps) {
   }
 
   if (!task) notFound();
+  const linkOptions = await getLinkFieldOptionsMap({
+    projects: { doctype: "Project", labelField: "project_name", limit: 50, orderBy: "modified desc" },
+    users: { doctype: "User", labelField: "full_name" },
+    companies: { doctype: "Company" },
+    departments: { doctype: "Department" },
+    parentTasks: { doctype: "Task", labelField: "subject", limit: 50, orderBy: "modified desc" },
+    taskTypes: { doctype: "Task Type" },
+  });
 
   return (
     <div className="mx-auto max-w-2xl">
@@ -42,6 +51,7 @@ export default async function ProjectTaskEditPage({ params }: PageProps) {
           parent_task: task.parent_task || "",
           type: task.type || "",
         }}
+        linkOptions={linkOptions}
       />
     </div>
   );

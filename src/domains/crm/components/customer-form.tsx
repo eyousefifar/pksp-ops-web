@@ -4,13 +4,14 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { customerFormSchema, type CustomerFormData } from "../model";
+import { customerFormSchema, customerTypeSchema, type CustomerFormData } from "../model";
 import { createCustomerAction } from "../usecases/create-customer-action";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";
 import { LinkFieldInput, type LinkFieldOption } from "@/components/ui/link-field-input";
 import { crmCopy } from "../copy";
+import { getCustomerTypeLabel } from "../customer-type-label";
 
 type CustomerFormProps = {
   linkOptions?: {
@@ -37,7 +38,6 @@ export function CustomerForm({ linkOptions = {} }: CustomerFormProps) {
       tax_id: "",
       mobile_no: "",
       email_id: "",
-      marketing: false,
     },
   });
 
@@ -61,10 +61,10 @@ export function CustomerForm({ linkOptions = {} }: CustomerFormProps) {
       <div className="grid gap-4 sm:grid-cols-2">
         <Select
           label={crmCopy.customer.fields.customer_type}
-          options={[
-            { value: "Company", label: "شرکت" },
-            { value: "Individual", label: "شخص" },
-          ]}
+          options={customerTypeSchema.options.map((customerType) => ({
+            value: customerType,
+            label: getCustomerTypeLabel(customerType),
+          }))}
           {...form.register("customer_type")}
         />
         <LinkFieldInput

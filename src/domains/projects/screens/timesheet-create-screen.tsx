@@ -13,6 +13,7 @@ export async function TimesheetCreateScreen({ defaultProject }: TimesheetCreateS
     companies: { doctype: "Company" },
     customers: { doctype: "Customer", labelField: "customer_name", limit: 50 },
     currencies: { doctype: "Currency" },
+    activityTypes: { doctype: "Activity Type" },
   });
 
   return (

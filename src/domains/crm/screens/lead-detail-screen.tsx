@@ -89,10 +89,10 @@ export async function LeadDetailScreen({ name }: LeadDetailScreenProps) {
             <span>{lead.mobile_no}</span>
           </div>
         )}
-        {lead.source && (
+        {lead.utm_source && (
           <div className="flex items-center gap-2 text-sm">
             <span className="text-text-muted">منبع:</span>
-            <span>{lead.source}</span>
+            <span>{lead.utm_source}</span>
           </div>
         )}
         {lead.territory && (

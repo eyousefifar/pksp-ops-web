@@ -13,11 +13,30 @@ bun run dev -- -p 3100
 bun run lint
 bun run typecheck
 bun run test
+bun run local-stack:check
 bun run build
 bun run e2e
 ```
 
 Playwright E2E uses `http://127.0.0.1:3100` so it does not collide with the public website or other local Next apps.
+
+## Local ERPNext Helpers
+
+The local ERPNext Docker stack is expected at `http://localhost:8080`, with the Next.js dev server commonly running on `http://127.0.0.1:3100`.
+
+```bash
+# ERPNext Docker health, plus optional Next.js BFF health
+NEXTJS_URL=http://127.0.0.1:3100 bun run local-stack:check
+
+# Compatibility wrappers for the backend repo runbooks
+./scripts/install-pksp-app-local.sh
+./scripts/seed-pksp-documents-local.sh
+
+# Ensure the local E2E user can exercise Project/Task/Timesheet screens
+bun run local-projects:seed
+```
+
+`install-pksp-app-local.sh`, `seed-pksp-documents-local.sh`, and `seed-pksp-projects-local.sh` delegate to a sibling `../pksp-erp` checkout when present. If this frontend repo is being used against an already-running local Docker site, the install helper verifies that `pksp_erp` is installed, the document seed helper calls the installed app's local seed method, and the project helper idempotently grants the configured E2E user the ERPNext `Projects User` role.
 
 ## Current Scope
 

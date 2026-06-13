@@ -17,6 +17,14 @@ const nb = z
 // ─────────────────────────────────────────────────────────────
 
 export const projectStatusSchema = z.enum(["Open", "Completed", "Cancelled"]);
+export const projectPriorityValues = ["Medium", "Low", "High"] as const;
+export const projectPrioritySchema = z.enum(projectPriorityValues);
+export type ProjectPriority = z.infer<typeof projectPrioritySchema>;
+
+export function normalizeProjectPriority(value: string | null | undefined): ProjectPriority {
+  const parsed = projectPrioritySchema.safeParse(value);
+  return parsed.success ? parsed.data : "Medium";
+}
 
 export const projectSchema = z.object({
   name: z.string(),
@@ -59,7 +67,7 @@ export const projectFormSchema = z.object({
   company: z.string().min(1, "شرکت الزامی است"),
   department: z.string().optional(),
   customer: z.string().optional(),
-  priority: z.string().optional(),
+  priority: projectPrioritySchema,
   notes: z.string().optional(),
 });
 
@@ -190,6 +198,16 @@ export const timesheetSchema = z.object({
 
 export type Timesheet = z.infer<typeof timesheetSchema>;
 
+export const timesheetTimeLogFormSchema = z.object({
+  activity_type: z.string().min(1, "نوع فعالیت الزامی است"),
+  from_time: z.string().min(1, "زمان شروع الزامی است"),
+  to_time: z.string().min(1, "زمان پایان الزامی است"),
+  hours: z.number().min(0.01, "ساعت باید بیشتر از صفر باشد"),
+  project: z.string().optional(),
+  description: z.string().optional(),
+  is_billable: z.boolean().optional(),
+});
+
 export const timesheetFormSchema = z.object({
   employee: z.string().min(1, "کارمند الزامی است"),
   status: timesheetStatusSchema,
@@ -198,6 +216,7 @@ export const timesheetFormSchema = z.object({
   company: z.string().optional(),
   customer: z.string().optional(),
   currency: z.string().optional(),
+  time_logs: z.array(timesheetTimeLogFormSchema).min(1, "حداقل یک رکورد زمانی الزامی است"),
 });
 
 export type TimesheetFormData = z.infer<typeof timesheetFormSchema>;

@@ -28,6 +28,7 @@ const unavailableGlobalActionTitles = {
   notifications: "اعلان‌ها در این نسخه فعال نیست.",
   settings: "تنظیمات در این نسخه فعال نیست.",
 };
+const unavailableModuleTitle = "این ماژول برای حساب شما فعال نیست.";
 
 export function AppShell({ children, activeHref = "/", currentUser = null, moduleAccess }: AppShellProps) {
   const navItems = [workDeskNavItem, ...(moduleAccess ?? currentUser?.modules ?? fixtureModuleAccess())];
@@ -39,23 +40,32 @@ export function AppShell({ children, activeHref = "/", currentUser = null, modul
           <div className="text-base font-bold text-text">{fa.app.name}</div>
           <div className="text-xs text-text-soft">ERPNext + Next.js</div>
         </div>
-        <nav className="grid gap-1">
-          {navItems.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-disabled={!item.canRead}
-              className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-                activeHref === item.href
-                  ? "bg-emerald-50 text-emerald-700"
-                  : item.canRead
-                    ? "text-text-muted hover:bg-surface-subtle hover:text-text"
-                    : "pointer-events-none text-text-soft opacity-50"
-              }`}
-            >
-              {item.labelFa}
-            </Link>
-          ))}
+        <nav aria-label="ناوبری اصلی" className="grid gap-1">
+          {navItems.map((item) =>
+            item.canRead ? (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+                  activeHref === item.href
+                    ? "bg-emerald-50 text-emerald-700"
+                    : "text-text-muted hover:bg-surface-subtle hover:text-text"
+                }`}
+              >
+                {item.labelFa}
+              </Link>
+            ) : (
+              // QA-044: inaccessible modules must not remain keyboard-actionable anchors.
+              <span
+                key={item.href}
+                aria-disabled="true"
+                title={unavailableModuleTitle}
+                className="rounded-md px-3 py-2 text-sm font-medium text-text-soft opacity-50"
+              >
+                {item.labelFa}
+              </span>
+            ),
+          )}
         </nav>
       </aside>
       <div className="lg:pr-[var(--pksp-size-sidebar)]">
@@ -139,6 +149,7 @@ function MobileModuleMenu({ navItems, activeHref }: { navItems: NavigationAccess
             <span
               key={item.href}
               aria-disabled="true"
+              title={unavailableModuleTitle}
               className="rounded-md px-3 py-2 text-sm font-medium text-text-soft opacity-50"
             >
               {item.labelFa}

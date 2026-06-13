@@ -12,13 +12,14 @@ export const crmCopy = {
       phone: "تلفن",
       mobile_no: "موبایل",
       status: "وضعیت",
-      source: "منبع",
+      utm_source: "منبع",
       territory: "حوزه جغرافیایی",
       industry: "صنعت",
       website: "وب‌سایت",
       notes: "یادداشت‌ها",
     },
     statuses: {
+      Lead: "سرنخ",
       Open: "جدید",
       Replied: "پاسخ داده شده",
       Opportunity: "تبدیل به فرصت",
@@ -45,7 +46,7 @@ export const crmCopy = {
       expected_closing: "تاریخ پیش‌بینی بسته شدن",
       status: "وضعیت",
       currency: "ارز",
-      source: "منبع",
+      utm_source: "منبع",
     },
     statuses: {
       Open: "باز",
@@ -71,6 +72,11 @@ export const crmCopy = {
       mobile_no: "موبایل",
       tax_id: "شناسه مالیاتی",
       default_currency: "ارز پیش‌فرض",
+    },
+    types: {
+      Company: "شرکت",
+      Individual: "شخص",
+      Partnership: "شراکت",
     },
   },
   contact: {

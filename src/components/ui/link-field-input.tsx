@@ -22,7 +22,9 @@ export function LinkFieldInput({ options = [], list, ...props }: LinkFieldInputP
       {options.length > 0 && listId ? (
         <datalist id={listId}>
           {options.map((option) => (
-            <option key={option.value} value={option.value} label={option.label ?? option.value} />
+            <option key={option.value} value={option.value} label={option.label ?? option.value}>
+              {option.label ?? option.value}
+            </option>
           ))}
         </datalist>
       ) : null}

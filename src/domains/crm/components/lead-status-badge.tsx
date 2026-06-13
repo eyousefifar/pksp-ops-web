@@ -4,6 +4,7 @@ import { crmCopy } from "../copy";
 import { cn } from "@/lib/utils";
 
 const statusToneMap: Record<LeadStatus, "neutral" | "info" | "warning" | "success" | "danger"> = {
+  Lead: "info",
   Open: "info",
   Replied: "warning",
   Opportunity: "success",

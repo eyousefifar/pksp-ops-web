@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { type Customer } from "../model";
+import { getCustomerTypeLabel } from "../customer-type-label";
 import { formatJalaliDateTime } from "@/lib/jalali/format";
 
 interface CustomerListItemProps {
@@ -16,7 +17,7 @@ export function CustomerListItem({ customer }: CustomerListItemProps) {
         <div className="flex items-center gap-2">
           <span className="truncate text-sm font-medium text-text">{customer.customer_name}</span>
           <span className="rounded-md border border-border bg-surface-subtle px-1.5 py-0.5 text-xs text-text-muted">
-            {customer.customer_type === "Company" ? "شرکت" : "شخص"}
+            {getCustomerTypeLabel(customer.customer_type)}
           </span>
         </div>
         <div className="mt-1 flex flex-wrap gap-x-3 text-xs text-text-soft">

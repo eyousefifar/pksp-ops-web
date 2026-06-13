@@ -49,4 +49,27 @@ describe("AppShell", () => {
     expect(blockedModule).toHaveAttribute("aria-disabled", "true");
     expect(blockedModule.closest("a")).toBeNull();
   });
+
+  it("renders disabled desktop modules without actionable links", () => {
+    render(
+      <AppShell
+        activeHref="/documents"
+        moduleAccess={[
+          { labelFa: "مستندات", href: "/documents", canRead: true },
+          { labelFa: "گزارش‌ها", href: "/reports", canRead: false },
+        ]}
+      >
+        <div>محتوا</div>
+      </AppShell>,
+    );
+
+    const desktopNav = screen.getByRole("navigation", { name: "ناوبری اصلی" });
+    expect(within(desktopNav).getByRole("link", { name: "مستندات" })).toHaveAttribute("href", "/documents");
+    expect(within(desktopNav).queryByRole("link", { name: "گزارش‌ها" })).toBeNull();
+
+    const blockedModule = within(desktopNav).getByText("گزارش‌ها");
+    expect(blockedModule).toHaveAttribute("aria-disabled", "true");
+    expect(blockedModule).toHaveAttribute("title", "این ماژول برای حساب شما فعال نیست.");
+    expect(blockedModule.closest("a")).toBeNull();
+  });
 });

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { taskFormSchema, type TaskFormData } from "../model";
 import { createTaskAction } from "../usecases/create-task-action";
@@ -18,18 +18,13 @@ interface TaskFormProps {
   initialData?: TaskFormData & { name?: string };
   linkOptions?: {
     users?: LinkFieldOption[];
+    referenceNames?: Partial<Record<TaskReferenceType, LinkFieldOption[]>>;
   };
 }
 
-const referenceTypeOptions: LinkFieldOption[] = [
-  { value: "Project" },
-  { value: "Task" },
-  { value: "Lead" },
-  { value: "Opportunity" },
-  { value: "Customer" },
-  { value: "Contact" },
-  { value: "Timesheet" },
-];
+const taskReferenceTypes = ["Project", "Task", "Lead", "Opportunity", "Customer", "Contact", "Timesheet"] as const;
+type TaskReferenceType = (typeof taskReferenceTypes)[number];
+const referenceTypeOptions: LinkFieldOption[] = taskReferenceTypes.map((value) => ({ value }));
 
 export function TaskForm({ initialData, linkOptions = {} }: TaskFormProps) {
   const router = useRouter();
@@ -48,6 +43,11 @@ export function TaskForm({ initialData, linkOptions = {} }: TaskFormProps) {
       reference_name: initialData?.reference_name ?? "",
     },
   });
+  const selectedReferenceType = useWatch({ control: form.control, name: "reference_type" });
+  // QA-037: ERPNext ToDo reference names depend on the selected link doctype.
+  const referenceNameOptions = isTaskReferenceType(selectedReferenceType)
+    ? linkOptions.referenceNames?.[selectedReferenceType]
+    : undefined;
 
   async function onSubmit(data: TaskFormData) {
     setServerError(null);
@@ -114,8 +114,9 @@ export function TaskForm({ initialData, linkOptions = {} }: TaskFormProps) {
           {...form.register("reference_type")}
           placeholder="نوع مرجع"
         />
-        <Input
+        <LinkFieldInput
           label={taskCopy.fields.reference_name}
+          options={referenceNameOptions}
           {...form.register("reference_name")}
           placeholder="نام مرجع"
         />
@@ -131,4 +132,8 @@ export function TaskForm({ initialData, linkOptions = {} }: TaskFormProps) {
       </div>
     </form>
   );
+}
+
+function isTaskReferenceType(value: string | undefined): value is TaskReferenceType {
+  return taskReferenceTypes.includes(value as TaskReferenceType);
 }

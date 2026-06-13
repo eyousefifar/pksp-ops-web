@@ -33,9 +33,11 @@ describe("Lead write adapters", () => {
     await createLead({
       lead_name: "QA Lead",
       status: "Open",
+      utm_source: "Website",
       notes: "Create note",
     });
     await updateLead("CRM-LEAD-2026-00058", {
+      utm_source: "Website",
       notes: "Update note",
     });
 
@@ -47,12 +49,13 @@ describe("Lead write adapters", () => {
       {
         lead_name: "QA Lead",
         status: "Open",
+        utm_source: "Website",
         notes: [{ note: "Create note" }],
       },
       {
+        utm_source: "Website",
         notes: [{ note: "Update note" }],
       },
     ]);
   });
 });
-

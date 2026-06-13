@@ -101,7 +101,6 @@ Maintain detailed customer profiles, including contact information, transaction 
 - `customer_primary_contact` — linked Contact DocType
 - `customer_primary_address` — linked Address DocType
 - `loyalty_program` — if using loyalty
-- `marketing` — opt-in flag
 - `disabled` — soft-delete flag
 
 ### 4. Activity Management
@@ -111,8 +110,8 @@ Schedule and track meetings, calls, and follow-ups to ensure effective customer 
 
 **Typical fields**:
 - `subject` — activity subject
-- `communication_type` — "Communication", "Comment", "Feedback"
-- `communication_medium` — "Email", "Phone", "Chat", "Meeting", "SMS", "Event", "Visit"
+- `communication_type` — "Communication", "Automated Message"
+- `communication_medium` — "Email", "Chat", "Phone", "SMS", "Event", "Meeting", "Visit", "Other"
 - `status` — delivery/read status
 - `sent_or_received` — "Sent" or "Received"
 - `email_account` — linked email account

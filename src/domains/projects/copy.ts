@@ -15,6 +15,11 @@ export const projectsCopy = {
       Completed: "تکمیل شده",
       Cancelled: "لغو شده",
     } as Record<string, string>,
+    priorities: {
+      Medium: "متوسط",
+      Low: "پایین",
+      High: "بالا",
+    } as Record<string, string>,
     fields: {
       project_name: "نام پروژه",
       status: "وضعیت",
@@ -118,6 +123,8 @@ export const projectsCopy = {
     },
     timeLogs: {
       title: "رکوردهای زمانی",
+      add: "افزودن ردیف زمان",
+      remove: "حذف ردیف",
       activity_type: "نوع فعالیت",
       from_time: "از ساعت",
       to_time: "تا ساعت",

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getCustomersList } from "../adapters/frappe/get-customers-list";
-import { customerListResponseSchema, type Customer } from "../model";
+import { customerListResponseSchema, customerTypeSchema, type Customer } from "../model";
+import { getCustomerTypeLabel } from "../customer-type-label";
 import { CustomerListItem } from "../components/customer-list-item";
 import { CrmEmptyState } from "../components/crm-empty-state";
 import { Button } from "@/components/ui/button";
@@ -23,8 +24,10 @@ interface CustomerListScreenProps {
 
 const customerTypeOptions = [
   { value: "", label: "همه" },
-  { value: "Company", label: "شرکت" },
-  { value: "Individual", label: "شخص" },
+  ...customerTypeSchema.options.map((customerType) => ({
+    value: customerType,
+    label: getCustomerTypeLabel(customerType),
+  })),
 ];
 
 const sortOptions = [

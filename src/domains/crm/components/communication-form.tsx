@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { communicationFormSchema, type CommunicationFormData, type CommunicationMedium } from "../model";
+import { communicationFormSchema, communicationMediumValues, type CommunicationFormData } from "../model";
 import { createCommunicationAction } from "../usecases/create-communication-action";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -17,8 +17,6 @@ interface CommunicationFormProps {
   referenceName: string;
   onSuccess?: () => void;
 }
-
-const mediumOptions: CommunicationMedium[] = ["Phone", "Email", "Meeting", "Visit", "Chat", "SMS", "Other"];
 
 export function CommunicationForm({ referenceDoctype, referenceName, onSuccess }: CommunicationFormProps) {
   const [serverError, setServerError] = useState<string | null>(null);
@@ -59,7 +57,7 @@ export function CommunicationForm({ referenceDoctype, referenceName, onSuccess }
       <div className="grid gap-3 sm:grid-cols-2">
         <Select
           label={crmCopy.activity.fields.communication_medium}
-          options={mediumOptions.map((medium) => ({ value: medium, label: medium }))}
+          options={communicationMediumValues.map((medium) => ({ value: medium, label: medium }))}
           {...form.register("communication_medium")}
         />
         <Input

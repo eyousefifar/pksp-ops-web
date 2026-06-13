@@ -5,6 +5,7 @@ import { getLinkFieldOptionsMap } from "@/lib/frappe/link-options";
 export async function LeadCreateScreen() {
   const linkOptions = await getLinkFieldOptionsMap({
     territories: { doctype: "Territory" },
+    utmSources: { doctype: "UTM Source" },
   });
 
   return (

@@ -99,6 +99,14 @@ export async function ProjectDetailScreen({ name }: ProjectDetailScreenProps) {
               <dd className="text-sm font-medium text-text">{project.customer}</dd>
             </div>
           )}
+          {project.priority && (
+            <div>
+              <dt className="text-xs text-text-soft">{projectsCopy.project.fields.priority}</dt>
+              <dd className="text-sm font-medium text-text">
+                {projectsCopy.project.priorities[project.priority] ?? project.priority}
+              </dd>
+            </div>
+          )}
           {project.expected_start_date && (
             <div>
               <dt className="text-xs text-text-soft">{projectsCopy.project.fields.expected_start_date}</dt>

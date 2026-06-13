@@ -15,6 +15,7 @@ export async function OpportunityCreateScreen({ partyName, opportunityFrom = "Le
     opportunityTypes: { doctype: "Opportunity Type" },
     salesStages: { doctype: "Sales Stage" },
     currencies: { doctype: "Currency" },
+    utmSources: { doctype: "UTM Source" },
   });
 
   return (

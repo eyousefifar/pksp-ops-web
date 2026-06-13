@@ -125,7 +125,6 @@
 | `customer_primary_contact` | Link → Contact | No | Main contact person |
 | `customer_primary_address` | Link → Address | No | Main address |
 | `loyalty_program` | Link → Loyalty Program | No | If applicable |
-| `marketing` | Check | No | Marketing opt-in |
 | `disabled` | Check | No | Soft-delete |
 
 ---
@@ -194,8 +193,8 @@ Links this contact to other DocTypes:
 |-------|------|----------|-------|
 | `name` | Data (ID) | Auto | Communication ID |
 | `subject` | Data | No | Subject line |
-| `communication_type` | Select | Yes | `Communication`, `Comment`, `Feedback`, `Automated Message` |
-| `communication_medium` | Select | No | `Email`, `Phone`, `Chat`, `Meeting`, `SMS`, `Event`, `Visit`, `Other` |
+| `communication_type` | Select | Yes | `Communication`, `Automated Message` |
+| `communication_medium` | Select | No | `Email`, `Chat`, `Phone`, `SMS`, `Event`, `Meeting`, `Visit`, `Other` |
 | `status` | Select | No | `Open`, `Replied`, `Closed` |
 | `sent_or_received` | Select | No | `Sent`, `Received` |
 | `sender` | Data | No | From address/identifier |

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { projectFormSchema, type ProjectFormData } from "../model";
+import { projectFormSchema, projectPriorityValues, type ProjectFormData } from "../model";
 import { createProjectAction } from "../usecases/create-project-action";
 import { updateProjectAction } from "../usecases/update-project-action";
 import { Input } from "@/components/ui/input";
@@ -40,7 +40,7 @@ export function ProjectForm({ initialData, linkOptions = {} }: ProjectFormProps)
       company: initialData?.company ?? "PKSP",
       department: initialData?.department ?? "",
       customer: initialData?.customer ?? "",
-      priority: initialData?.priority ?? "",
+      priority: initialData?.priority ?? "Medium",
       notes: initialData?.notes ?? "",
     },
   });
@@ -131,8 +131,12 @@ export function ProjectForm({ initialData, linkOptions = {} }: ProjectFormProps)
         />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
-        <Input
+        <Select
           label={projectsCopy.project.fields.priority}
+          options={projectPriorityValues.map((priority) => ({
+            value: priority,
+            label: projectsCopy.project.priorities[priority],
+          }))}
           {...form.register("priority")}
         />
         <Input

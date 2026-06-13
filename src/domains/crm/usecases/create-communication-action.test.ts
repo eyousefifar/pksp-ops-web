@@ -45,5 +45,17 @@ describe("createCommunicationAction", () => {
     expect(revalidatePath).toHaveBeenCalledWith("/crm/customers/CONTACT-0001");
     expect(revalidatePath).toHaveBeenCalledWith("/crm/contacts/CONTACT-0001");
   });
-});
 
+  it("rejects unsupported Communication types before calling ERPNext", async () => {
+    const result = await createCommunicationAction({
+      subject: "Unsupported type",
+      communication_medium: "Phone",
+      communication_type: "Feedback",
+      reference_doctype: "Lead",
+      reference_name: "CRM-LEAD-0001",
+    } as unknown as Parameters<typeof createCommunicationAction>[0]);
+
+    expect(result.success).toBe(false);
+    expect(createCommunication).not.toHaveBeenCalled();
+  });
+});
