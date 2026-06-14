@@ -8,7 +8,6 @@ Backend authority: ERPNext/Frappe. The browser never receives Frappe service cre
 
 ```bash
 bun install
-bun run dev
 bun run dev -- -p 3100
 bun run lint
 bun run typecheck
@@ -20,23 +19,18 @@ bun run e2e
 
 Playwright E2E uses `http://127.0.0.1:3100` so it does not collide with the public website or other local Next apps.
 
-## Local ERPNext Helpers
+## Local Development
 
-The local ERPNext Docker stack is expected at `http://localhost:8080`, with the Next.js dev server commonly running on `http://127.0.0.1:3100`.
+Use [docs/RUN_PROJECT.md](docs/RUN_PROJECT.md) as the canonical local runbook. It documents the `.env.local` template, required ERPNext Docker containers, local health checks, helper scripts, and troubleshooting.
 
 ```bash
-# ERPNext Docker health, plus optional Next.js BFF health
+bun install
+bun run local-stack:check
+bun run dev -- -p 3100
 NEXTJS_URL=http://127.0.0.1:3100 bun run local-stack:check
-
-# Compatibility wrappers for the backend repo runbooks
-./scripts/install-pksp-app-local.sh
-./scripts/seed-pksp-documents-local.sh
-
-# Ensure the local E2E user can exercise Project/Task/Timesheet screens
-bun run local-projects:seed
 ```
 
-`install-pksp-app-local.sh`, `seed-pksp-documents-local.sh`, and `seed-pksp-projects-local.sh` delegate to a sibling `../pksp-erp` checkout when present. If this frontend repo is being used against an already-running local Docker site, the install helper verifies that `pksp_erp` is installed, the document seed helper calls the installed app's local seed method, and the project helper idempotently grants the configured E2E user the ERPNext `Projects User` role.
+The frontend is run from this repo. The local ERPNext Docker stack is expected at `http://localhost:8080`.
 
 ## Current Scope
 
@@ -74,10 +68,10 @@ Current module entry routes:
 
 ## ERPNext Server Config
 
-Copy `.env.example` to `.env` for local development when an ERPNext instance is ready.
+For local development, create an uncommitted `.env.local` as described in [docs/RUN_PROJECT.md](docs/RUN_PROJECT.md).
 
 ```bash
-FRAPPE_BASE_URL=https://erp.example.com
+FRAPPE_BASE_URL=http://localhost:8080
 FRAPPE_API_VERSION=v1
 FRAPPE_API_KEY=
 FRAPPE_API_SECRET=
