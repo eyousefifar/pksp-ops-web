@@ -6,6 +6,7 @@ const frappeProfileSchema = z.object({
   email: z.string().email(),
   full_name: z.string().min(1),
   roles: z.array(z.string()).default([]),
+  department: z.string().nullable().optional(),
   modules: z
     .array(
       z.object({
@@ -25,6 +26,7 @@ export function parseCurrentProfile(value: unknown): CurrentUser {
     email: profile.email,
     fullNameFa: profile.full_name,
     roles: profile.roles,
+    department: profile.department ?? null,
     modules:
       profile.modules?.map((module) => ({
         code: module.code,

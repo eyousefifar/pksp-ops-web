@@ -13,6 +13,7 @@ export type CurrentUser = {
   email: string;
   fullNameFa: string;
   roles: string[];
+  department?: string | null;
   modules: Array<{
     code: string;
     labelFa: string;

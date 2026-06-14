@@ -29,6 +29,7 @@ function sessionUser(email: string, fullNameFa: string): CurrentUser {
     email,
     fullNameFa,
     roles: [],
+    department: null,
     modules: buildModuleAccess([]),
     source: "session",
   };

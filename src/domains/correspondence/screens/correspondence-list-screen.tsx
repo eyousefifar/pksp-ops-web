@@ -78,14 +78,22 @@ export async function CorrespondenceListScreen({
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-lg font-semibold">{correspondenceCopy.title}</h1>
-        <Link href="/correspondence/new">
-          <Button variant="primary" size="sm">
-            <Plus size={16} className="ml-1" />
-            {correspondenceCopy.create}
-          </Button>
-        </Link>
+        <div className="flex flex-wrap gap-2">
+          <Link href="/correspondence/workflows">
+            <Button variant="secondary" size="sm">workflowها</Button>
+          </Link>
+          <Link href="/correspondence/letterheads">
+            <Button variant="secondary" size="sm">سربرگ‌ها</Button>
+          </Link>
+          <Link href="/correspondence/new">
+            <Button variant="primary" size="sm">
+              <Plus size={16} className="ml-1" />
+              {correspondenceCopy.create}
+            </Button>
+          </Link>
+        </div>
       </div>
       <ListFilterForm
         action="/correspondence"
