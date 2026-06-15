@@ -30,10 +30,7 @@
     "e2e:erpnext-document-bulk-tags": "playwright test tests/e2e/erpnext-document-bulk-tags-smoke.spec.ts --project=chromium",
     "e2e:erpnext-document-bulk-archive": "playwright test tests/e2e/erpnext-document-bulk-archive-smoke.spec.ts --project=chromium",
     "e2e:erpnext-document-retention-disposal": "playwright test tests/e2e/erpnext-document-retention-disposal-smoke.spec.ts --project=chromium",
-    "e2e:erpnext-document-comments": "playwright test tests/e2e/erpnext-document-comments-smoke.spec.ts --project=chromium",
-    "e2e:persian-rtl-evidence": "FRAPPE_BASE_URL= AUTH_SESSION_SECRET= playwright test tests/e2e/persian-rtl-browser-evidence.spec.ts --project=chromium",
-    "e2e:nextjs-security-session-evidence": "FRAPPE_BASE_URL=http://127.0.0.1:1 FRAPPE_API_KEY= FRAPPE_API_SECRET= AUTH_SESSION_SECRET=pksp-local-security-session-secret-000000000000 playwright test tests/e2e/nextjs-security-session-evidence.spec.ts --project=chromium",
-    "e2e:staging-permission-evidence": "playwright test tests/e2e/staging-permission-evidence.spec.ts --project=chromium"
+    "e2e:erpnext-document-comments": "playwright test tests/e2e/erpnext-document-comments-smoke.spec.ts --project=chromium"
   },
   "dependencies": {
     "@fontsource/vazirmatn": "^5.2.8",

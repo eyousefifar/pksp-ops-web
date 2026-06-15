@@ -1,0 +1,89 @@
+{
+  "actions": [],
+  "allow_rename": 0,
+  "creation": "2026-06-05 12:00:00.000000",
+  "doctype": "DocType",
+  "editable_grid": 1,
+  "engine": "InnoDB",
+  "field_order": [
+    "recipient",
+    "shared_by",
+    "shared_at",
+    "expires_at",
+    "message",
+    "revoked",
+    "revoked_at",
+    "revoked_by",
+    "revoke_reason"
+  ],
+  "fields": [
+    {
+      "fieldname": "recipient",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Recipient",
+      "options": "User",
+      "reqd": 1
+    },
+    {
+      "fieldname": "shared_by",
+      "fieldtype": "Link",
+      "in_list_view": 1,
+      "label": "Shared By",
+      "options": "User",
+      "reqd": 1
+    },
+    {
+      "fieldname": "shared_at",
+      "fieldtype": "Datetime",
+      "in_list_view": 1,
+      "label": "Shared At",
+      "reqd": 1
+    },
+    {
+      "fieldname": "expires_at",
+      "fieldtype": "Date",
+      "label": "Expires At"
+    },
+    {
+      "fieldname": "message",
+      "fieldtype": "Text",
+      "label": "Message"
+    },
+    {
+      "fieldname": "revoked",
+      "fieldtype": "Check",
+      "default": "0",
+      "label": "Revoked"
+    },
+    {
+      "fieldname": "revoked_at",
+      "fieldtype": "Datetime",
+      "label": "Revoked At"
+    },
+    {
+      "fieldname": "revoked_by",
+      "fieldtype": "Link",
+      "label": "Revoked By",
+      "options": "User"
+    },
+    {
+      "fieldname": "revoke_reason",
+      "fieldtype": "Text",
+      "label": "Revoke Reason"
+    }
+  ],
+  "index_web_pages_for_search": 0,
+  "istable": 1,
+  "links": [],
+  "modified": "2026-06-05 12:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "PKSP ERP",
+  "name": "PKSP Document Share",
+  "owner": "Administrator",
+  "permissions": [],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "states": [],
+  "track_changes": 0
+}

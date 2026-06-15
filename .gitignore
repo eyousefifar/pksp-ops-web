@@ -1,3 +1,4 @@
+# Next.js / Node
 .next
 node_modules
 out
@@ -6,6 +7,29 @@ artifacts
 test-results
 playwright-report
 tsconfig.tsbuildinfo
+
+# Python / Frappe
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Secrets
 .env
 .env.*
 !.env.example
+
+# Generated evidence / build artifacts (from pksp)
+.pksp-evidence/
+evidence/
+.pksp-build/
+
+# OS noise
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+*.log
+*.tmp
+*.temp

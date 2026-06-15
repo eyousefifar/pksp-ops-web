@@ -1,0 +1,98 @@
+{
+  "actions": [],
+  "allow_rename": 0,
+  "creation": "2026-06-05 12:00:00.000000",
+  "doctype": "DocType",
+  "editable_grid": 1,
+  "engine": "InnoDB",
+  "field_order": [
+    "version_label",
+    "file_name",
+    "file_type",
+    "file_size_label",
+    "author",
+    "uploaded_at",
+    "comment",
+    "is_current",
+    "scan_status",
+    "preview_href",
+    "download_href"
+  ],
+  "fields": [
+    {
+      "fieldname": "version_label",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "Version",
+      "reqd": 1
+    },
+    {
+      "fieldname": "file_name",
+      "fieldtype": "Data",
+      "in_list_view": 1,
+      "label": "File Name",
+      "reqd": 1
+    },
+    {
+      "fieldname": "file_type",
+      "fieldtype": "Data",
+      "label": "File Type"
+    },
+    {
+      "fieldname": "file_size_label",
+      "fieldtype": "Data",
+      "label": "File Size Label"
+    },
+    {
+      "fieldname": "author",
+      "fieldtype": "Data",
+      "label": "Author"
+    },
+    {
+      "fieldname": "uploaded_at",
+      "fieldtype": "Datetime",
+      "label": "Uploaded At"
+    },
+    {
+      "fieldname": "comment",
+      "fieldtype": "Text",
+      "label": "Comment"
+    },
+    {
+      "fieldname": "is_current",
+      "fieldtype": "Check",
+      "label": "Is Current",
+      "default": 0
+    },
+    {
+      "fieldname": "scan_status",
+      "fieldtype": "Select",
+      "label": "Scan Status",
+      "options": "not_scanned\npending\nclean\nquarantined\nfailed",
+      "default": "not_scanned"
+    },
+    {
+      "fieldname": "preview_href",
+      "fieldtype": "Data",
+      "label": "Preview Href"
+    },
+    {
+      "fieldname": "download_href",
+      "fieldtype": "Data",
+      "label": "Download Href"
+    }
+  ],
+  "index_web_pages_for_search": 0,
+  "istable": 1,
+  "links": [],
+  "modified": "2026-06-05 12:00:00.000000",
+  "modified_by": "Administrator",
+  "module": "PKSP ERP",
+  "name": "PKSP Document Version",
+  "owner": "Administrator",
+  "permissions": [],
+  "sort_field": "modified",
+  "sort_order": "DESC",
+  "states": [],
+  "track_changes": 0
+}

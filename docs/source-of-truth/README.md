@@ -1,28 +1,16 @@
 # PKSP ERP MVP Source Of Truth
 
-This folder contains copied implementation references from:
+This folder holds reference material that is specific to the Next.js frontend implementation.
 
-`/Users/erfanyousefifar/Codes/pksp`
+## Where the canonical docs now live
 
-They are local copies so this standalone Next.js app can be implemented cleanly even when the original PKSP planning repository is not open.
+After the merge, the canonical planning and runbook documents have moved to:
 
-## Active Direction
+- [docs/pksp-platform/docs/](../pksp-platform/docs/) — ERPNext backend, Next.js frontend, operations runbooks, and roadmap.
+- [docs/architecture/](../architecture/) — Architecture knowledge base, standards, and ADRs.
 
-- ERPNext/Frappe is the backend and system of record.
-- Next.js is the white-labeled Persian RTL frontend and BFF layer.
-- Document Control is the first MVP vertical slice.
-- Archived Django/Opsflow docs are intentionally excluded and must not guide new implementation.
+Please edit those canonical copies; this folder is only for frontend-local references that are not duplicated there.
 
-## Included Reference Areas
+## Remaining local references
 
-- System architecture and design base.
-- Persian Next.js frontend architecture.
-- Frappe/ERPNext backend standards.
-- TDD and browser E2E guidance.
-- Staging, deployment, CI smoke, secrets, and backup/restore runbooks.
-- Document Control MVP scope, pilot script, acceptance checklist, and current status.
-- Selected ERPNext/Frappe, Next.js, and ERP dashboard UI references.
-
-## Maintenance Rule
-
-Treat these files as copied references. Do not edit them casually inside the frontend app; update the source docs in `/Users/erfanyousefifar/Codes/pksp` first, then intentionally sync this folder.
+- [docs/10-crm-mvp/](pksp-platform/docs/10-crm-mvp/README.md) — CRM MVP implementation reference.

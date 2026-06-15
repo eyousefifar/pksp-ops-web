@@ -1,0 +1,27 @@
+[project]
+name = "pksp_erp"
+authors = [
+    { name = "PKSP Team", email = "dev@pksp.local" }
+]
+description = "PKSP ERPNext custom app for document management, workflows, and integrations"
+requires-python = ">=3.11"
+readme = "README.md"
+dynamic = ["version"]
+dependencies = [
+    # Frappe and ERPNext are provided by the bench environment.
+    # Do NOT list them here to avoid pip reinstalling/downgrading base packages.
+]
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.flit.module]
+name = "pksp_erp"
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "black",
+    "ruff",
+]

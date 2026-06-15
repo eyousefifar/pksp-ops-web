@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-PKSP_ERP_REPO="${PKSP_ERP_REPO:-../pksp-erp}"
-BACKEND_CONTAINER="${BACKEND_CONTAINER:-pksp-erp-backend-1}"
+PKSP_ERP_REPO="${PKSP_ERP_REPO:-./erpnext-app}"
+BACKEND_CONTAINER="${BACKEND_CONTAINER:-erpnext-app-backend-1}"
 SITE_NAME="${SITE_NAME:-frontend}"
 
 fail() {
@@ -25,4 +25,4 @@ if printf '%s\n' "$apps" | grep -q '^pksp_erp[[:space:]]'; then
   exit 0
 fi
 
-fail "pksp_erp is not installed and no backend helper was found. Set PKSP_ERP_REPO to a pksp-erp checkout that contains scripts/install-pksp-app-local.sh."
+fail "pksp_erp is not installed and no backend helper was found. Set PKSP_ERP_REPO to an erpnext-app checkout that contains scripts/install-pksp-app-local.sh."

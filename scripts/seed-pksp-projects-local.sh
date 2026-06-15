@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-PKSP_ERP_REPO="${PKSP_ERP_REPO:-../pksp-erp}"
-BACKEND_CONTAINER="${BACKEND_CONTAINER:-pksp-erp-backend-1}"
+PKSP_ERP_REPO="${PKSP_ERP_REPO:-./erpnext-app}"
+BACKEND_CONTAINER="${BACKEND_CONTAINER:-erpnext-app-backend-1}"
 SITE_NAME="${SITE_NAME:-frontend}"
 PKSP_E2E_USER="${PKSP_E2E_USER:-pksp.e2e@example.com}"
 PROJECT_ROLE="${PROJECT_ROLE:-Projects User}"

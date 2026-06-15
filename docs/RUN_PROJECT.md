@@ -43,9 +43,9 @@ The local stack should expose ERPNext at `http://localhost:8080`.
 Expected Docker containers:
 
 ```text
-pksp-erp-frontend-1
-pksp-erp-backend-1
-pksp-erp-db-1
+erpnext-app-frontend-1
+erpnext-app-backend-1
+erpnext-app-db-1
 ```
 
 Run the health check from this repo:
@@ -57,9 +57,9 @@ bun run local-stack:check
 Expected result includes:
 
 ```text
-OK: Docker container running: pksp-erp-frontend-1
-OK: Docker container running: pksp-erp-backend-1
-OK: Docker container running: pksp-erp-db-1
+OK: Docker container running: erpnext-app-frontend-1
+OK: Docker container running: erpnext-app-backend-1
+OK: Docker container running: erpnext-app-db-1
 OK: ERPNext ping at http://localhost:8080
 ```
 

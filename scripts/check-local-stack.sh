@@ -3,7 +3,7 @@ set -euo pipefail
 
 ERPNEXT_URL="${ERPNEXT_URL:-${FRAPPE_BASE_URL:-http://localhost:8080}}"
 NEXTJS_URL="${NEXTJS_URL:-}"
-REQUIRED_CONTAINERS="${REQUIRED_CONTAINERS:-pksp-erp-frontend-1 pksp-erp-backend-1 pksp-erp-db-1}"
+REQUIRED_CONTAINERS="${REQUIRED_CONTAINERS:-erpnext-app-frontend-1 erpnext-app-backend-1 erpnext-app-db-1}"
 
 fail() {
   printf 'FAIL: %s\n' "$*" >&2
